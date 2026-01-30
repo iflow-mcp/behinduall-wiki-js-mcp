@@ -2048,14 +2048,8 @@ async def wikijs_cleanup_orphaned_mappings() -> str:
 
 def main():
     """Main entry point for the MCP server."""
-    import asyncio
-    
-    async def run_server():
-        await wikijs.authenticate()
-        logger.info("Wiki.js MCP Server started")
-        
-    # Run the server
+    # Run the server directly without blocking authentication
     mcp.run()
 
 if __name__ == "__main__":
-    main() 
+    main()
